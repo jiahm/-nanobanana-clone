@@ -4,6 +4,7 @@ import type React from "react"
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { Upload, ImageIcon, Wand2, Loader2 } from "lucide-react"
@@ -70,7 +71,18 @@ export function EditorSection() {
 
       // Handle the response with images and text
       if (data.images && data.images.length > 0) {
-        setGeneratedImages(data.images)
+        // Process images to ensure they have proper data URI format
+        const processedImages = data.images.map((img: string) => {
+          // If it's already a data URI, use it as is
+          if (img.startsWith('data:')) {
+            return img
+          }
+          // If it's base64 without prefix, add the data URI prefix
+          // Assume PNG format if not specified
+          return `data:image/png;base64,${img}`
+        })
+        setGeneratedImages(processedImages)
+        console.log("Processed images:", processedImages.length)
       }
       if (data.text) {
         setGeneratedText(data.text)
@@ -254,19 +266,5 @@ export function EditorSection() {
         </div>
       </div>
     </section>
-  )
-}
-
-function Badge({
-  children,
-  variant = "default",
-  className = "",
-}: { children: React.ReactNode; variant?: "default" | "secondary"; className?: string }) {
-  return (
-    <span
-      className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${variant === "secondary" ? "bg-secondary" : "bg-primary"} ${className}`}
-    >
-      {children}
-    </span>
   )
 }
