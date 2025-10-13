@@ -1,6 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
+import { AuthButton } from "@/components/auth-button"
 import { Banana } from "lucide-react"
 
 export function Header() {
@@ -31,12 +32,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="sm">
-            Log In
-          </Button>
-          <Button size="sm" className="bg-banana-yellow text-foreground hover:bg-banana-dark">
-            Sign Up
-          </Button>
+          <AuthButton />
         </div>
       </div>
     </header>
