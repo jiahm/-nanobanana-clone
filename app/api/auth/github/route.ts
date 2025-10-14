@@ -8,11 +8,17 @@ export async function GET(request: NextRequest) {
     // Get the redirect URL from query params or use default
     const redirectTo = request.nextUrl.searchParams.get('redirectTo') || '/'
     
+    console.log('GitHub OAuth redirect URL:', `${request.nextUrl.origin}/api/auth/callback?redirectTo=${encodeURIComponent(redirectTo)}`)
+    
     // Create GitHub OAuth URL
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'github',
       options: {
-        redirectTo: `${request.nextUrl.origin}/api/auth/callback?redirectTo=${encodeURIComponent(redirectTo)}`
+        redirectTo: `${request.nextUrl.origin}/api/auth/callback?redirectTo=${encodeURIComponent(redirectTo)}`,
+        queryParams: {
+          access_type: 'offline',
+          prompt: 'consent',
+        }
       }
     })
 
@@ -22,6 +28,7 @@ export async function GET(request: NextRequest) {
     }
 
     if (data.url) {
+      console.log('Redirecting to GitHub OAuth URL')
       return NextResponse.redirect(data.url)
     }
 
