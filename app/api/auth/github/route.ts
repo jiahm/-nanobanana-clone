@@ -15,10 +15,7 @@ export async function GET(request: NextRequest) {
       provider: 'github',
       options: {
         redirectTo: `${request.nextUrl.origin}/api/auth/callback?redirectTo=${encodeURIComponent(redirectTo)}`,
-        queryParams: {
-          access_type: 'offline',
-          prompt: 'consent',
-        }
+        scopes: 'read:user user:email'
       }
     })
 

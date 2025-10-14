@@ -9,6 +9,8 @@ export async function GET(request: NextRequest) {
     const refreshToken = searchParams.get('refresh_token')
     const redirectTo = searchParams.get('redirectTo') || '/'
     
+    console.log('Full callback URL:', request.url)
+    console.log('All search params:', Object.fromEntries(searchParams.entries()))
     console.log('Auth callback params:', { code: !!code, accessToken: !!accessToken, refreshToken: !!refreshToken })
     
     // Handle direct token from URL (GitHub OAuth success)

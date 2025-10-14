@@ -42,6 +42,10 @@ export function AuthButton() {
     window.location.href = '/api/auth/github'
   }
 
+  const handleSimpleLogin = () => {
+    window.location.href = '/api/auth/github-simple'
+  }
+
   const handleLogout = async () => {
     try {
       await fetch('/api/auth/logout', { method: 'POST' })
@@ -62,10 +66,16 @@ export function AuthButton() {
 
   if (!user) {
     return (
-      <Button onClick={handleLogin} className="gap-2">
-        <Github className="h-4 w-4" />
-        Login with GitHub
-      </Button>
+      <div className="flex gap-2">
+        <Button onClick={handleLogin} className="gap-2">
+          <Github className="h-4 w-4" />
+          Login with GitHub
+        </Button>
+        <Button onClick={handleSimpleLogin} variant="outline" className="gap-2">
+          <Github className="h-4 w-4" />
+          Simple Login
+        </Button>
+      </div>
     )
   }
 
